@@ -11,6 +11,11 @@ namespace ClubBlackout {
 
         private Dictionary<string, int> votes = new Dictionary<string, int>();
         private int votesSubmitted = 0;
+        private NightResolver nightResolver;
+
+        private void Start() {
+            nightResolver = FindObjectOfType<NightResolver>();
+        }
 
         public void StartVoting() {
             votes.Clear();
@@ -70,7 +75,7 @@ namespace ClubBlackout {
             }
 
             // Check victory
-            var nightResolver = FindObjectOfType<NightResolver>();
+            if (nightResolver == null) nightResolver = FindObjectOfType<NightResolver>();
             if (nightResolver != null && nightResolver.CheckVictory(GameManager.Players)) {
                 GameManager.CurrentPhase = GameManager.Phase.Finished;
             } else {
