@@ -33,6 +33,14 @@ namespace ClubBlackout {
             // Night order: Sober -> Roofi -> MedicProtect -> BouncerCheck -> ManagerInspect -> DealersChoose -> ResolveKills -> DeathTriggers
             Debug.Log("Resolving night for " + players.Count + " players");
 
+            // Optimize: Create dictionary for O(1) lookups
+            Dictionary<string, Player> playerDict = new Dictionary<string, Player>(players.Count);
+            foreach (var p in players) {
+                if (!playerDict.ContainsKey(p.Id)) {
+                    playerDict.Add(p.Id, p);
+                }
+            }
+
             // 1. Sober
             var soberAction = pendingActions.Find(a => a.Actor == RoleType.Sober);
             if (soberAction != null) {
@@ -73,8 +81,8 @@ namespace ClubBlackout {
                     Debug.Log("Player " + targetId + " was protected and survived.");
                     continue;
                 }
-                var player = players.Find(p => p.Id == targetId);
-                if (player != null && player.Role.IsAlive) {
+
+                if (playerDict.TryGetValue(targetId, out var player) && player.Role.IsAlive) {
                     // Check for Minor (needs Bouncer ID first)
                     // Check for SeasonedDrinker (has extra lives)
                     // Check for AllyCat (9 lives)
