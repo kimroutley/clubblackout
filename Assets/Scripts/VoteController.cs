@@ -12,6 +12,10 @@ namespace ClubBlackout {
         private Dictionary<string, int> votes = new Dictionary<string, int>();
         private int votesSubmitted = 0;
 
+        // Object Pool
+        private List<Button> activeButtons = new List<Button>();
+        private List<Button> buttonPool = new List<Button>();
+
         public void StartVoting() {
             votes.Clear();
             votesSubmitted = 0;
@@ -20,17 +24,43 @@ namespace ClubBlackout {
         }
 
         void SpawnVoteButtons() {
-            // Clear existing buttons
-            foreach (Transform child in VoteButtonContainer) Destroy(child.gameObject);
+            // Return active buttons to pool
+            foreach (var btn in activeButtons) {
+                btn.gameObject.SetActive(false);
+                buttonPool.Add(btn);
+            }
+            activeButtons.Clear();
+
+            // Safety: Clear any rogue children that are not tracked in our pool (e.g., from Editor placeholders)
+            foreach (Transform child in VoteButtonContainer) {
+                if (child.gameObject.activeSelf) Destroy(child.gameObject);
+            }
 
             // Create vote button for each living player
             foreach (var player in GameManager.Players) {
                 if (!player.Role.IsAlive) continue;
-                var btn = Instantiate(VoteButtonPrefab, VoteButtonContainer);
+
+                Button btn;
+                if (buttonPool.Count > 0) {
+                    btn = buttonPool[buttonPool.Count - 1];
+                    buttonPool.RemoveAt(buttonPool.Count - 1);
+                    btn.gameObject.SetActive(true);
+                } else {
+                    btn = Instantiate(VoteButtonPrefab, VoteButtonContainer);
+                }
+
+                // Ensure correct order and fresh state
+                btn.transform.SetAsLastSibling();
+                btn.interactable = true;
+                btn.transform.localScale = Vector3.one;
+
+                activeButtons.Add(btn);
+
                 var btnText = btn.GetComponentInChildren<Text>();
                 if (btnText != null) btnText.text = player.Name;
                 
                 string playerId = player.Id;
+                btn.onClick.RemoveAllListeners();
                 btn.onClick.AddListener(() => OnVoteClicked(playerId));
             }
         }
