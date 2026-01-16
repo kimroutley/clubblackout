@@ -20,6 +20,8 @@ namespace ClubBlackout {
         // Pass-and-play support
         public RoleUIController RoleUIController;
         public HostTools HostTools;
+        public VoteController VoteController;
+        public NightResolver NightResolver;
         public VictoryScreen VictoryScreen;
         public bool PassAndPlayMode = true;
         private int currentPrivateIndex = -1;
@@ -83,16 +85,16 @@ namespace ClubBlackout {
             NightsPlayed++;
             if (HostTools != null) HostTools.StartNightTimer();
             
-            var nightResolver = FindObjectOfType<NightResolver>();
-            if (nightResolver != null) nightResolver.StartNight();
+            if (NightResolver == null) NightResolver = FindObjectOfType<NightResolver>();
+            if (NightResolver != null) NightResolver.StartNight();
         }
 
         public void StartDay() {
             CurrentPhase = Phase.Day;
             if (HostTools != null) HostTools.StartDayTimer();
             
-            var voteController = FindObjectOfType<VoteController>();
-            if (voteController != null) voteController.StartVoting();
+            if (VoteController == null) VoteController = FindObjectOfType<VoteController>();
+            if (VoteController != null) VoteController.StartVoting();
         }
 
         // Host manual overrides
