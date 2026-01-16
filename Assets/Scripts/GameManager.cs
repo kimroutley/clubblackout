@@ -21,9 +21,14 @@ namespace ClubBlackout {
         public RoleUIController RoleUIController;
         public HostTools HostTools;
         public VictoryScreen VictoryScreen;
+        public NightResolver NightResolver;
         public bool PassAndPlayMode = true;
         private int currentPrivateIndex = -1;
         private RoleView currentRoleView = null;
+
+        void Awake() {
+            if (NightResolver == null) NightResolver = FindObjectOfType<NightResolver>();
+        }
 
         void Start() {
             // Placeholder: initialize or load a saved game
@@ -83,8 +88,7 @@ namespace ClubBlackout {
             NightsPlayed++;
             if (HostTools != null) HostTools.StartNightTimer();
             
-            var nightResolver = FindObjectOfType<NightResolver>();
-            if (nightResolver != null) nightResolver.StartNight();
+            if (NightResolver != null) NightResolver.StartNight();
         }
 
         public void StartDay() {
