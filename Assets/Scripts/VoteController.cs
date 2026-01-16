@@ -43,7 +43,11 @@ namespace ClubBlackout {
             Debug.Log("Vote cast for player " + playerId + ". Total votes for this player: " + votes[playerId]);
 
             // Check if all players voted
-            int alivePlayers = GameManager.Players.FindAll(p => p.Role.IsAlive).Count;
+            int alivePlayers = 0;
+            foreach (var p in GameManager.Players) {
+                if (p.Role.IsAlive) alivePlayers++;
+            }
+
             if (votesSubmitted >= alivePlayers) {
                 ResolveVotes();
             }
