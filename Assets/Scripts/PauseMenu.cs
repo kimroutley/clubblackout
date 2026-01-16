@@ -9,8 +9,11 @@ namespace ClubBlackout {
         public Button MainMenuButton;
 
         private bool isPaused = false;
+        private GameObject settingsPanel;
 
         void Start() {
+            settingsPanel = GameObject.Find("SettingsPanel");
+
             if (PausePanel != null) PausePanel.SetActive(false);
             if (ResumeButton != null) ResumeButton.onClick.AddListener(OnResume);
             if (SettingsButton != null) SettingsButton.onClick.AddListener(OnSettings);
@@ -40,7 +43,6 @@ namespace ClubBlackout {
         }
 
         void OnSettings() {
-            var settingsPanel = GameObject.Find("SettingsPanel");
             if (settingsPanel != null) settingsPanel.SetActive(true);
         }
 
