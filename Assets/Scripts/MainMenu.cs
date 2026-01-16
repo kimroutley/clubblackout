@@ -9,6 +9,9 @@ namespace ClubBlackout {
         public Button PlayerGuidesButton;
         public Button ExitButton;
 
+        private GameObject _settingsPanel;
+        private GameObject _playerGuidesPanel;
+
         void Start() {
             if (NewGameButton != null) NewGameButton.onClick.AddListener(OnNewGame);
             if (SettingsButton != null) SettingsButton.onClick.AddListener(OnSettings);
@@ -29,13 +32,21 @@ namespace ClubBlackout {
         }
 
         void OnSettings() {
-            var settingsPanel = GameObject.Find("SettingsPanel");
-            if (settingsPanel != null) settingsPanel.SetActive(true);
+            if (_settingsPanel == null)
+            {
+                _settingsPanel = GameObject.Find("SettingsPanel");
+            }
+
+            if (_settingsPanel != null) _settingsPanel.SetActive(true);
         }
 
         void OnPlayerGuides() {
-            var guidesPanel = GameObject.Find("PlayerGuidesPanel");
-            if (guidesPanel != null) guidesPanel.SetActive(true);
+            if (_playerGuidesPanel == null)
+            {
+                _playerGuidesPanel = GameObject.Find("PlayerGuidesPanel");
+            }
+
+            if (_playerGuidesPanel != null) _playerGuidesPanel.SetActive(true);
         }
 
         void OnExit() {
